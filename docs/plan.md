@@ -23,6 +23,7 @@ Architecture and decisions: see [`design.md`](design.md).
 - [x] Overview `/projekte` (zigzag), project page (hero + facts, gallery with viewer, customer voice, newer/older)
 - [x] "Neueste Projekte" on the home page, "Projekte" in header/footer (active on sub-pages)
 - [x] `npm run photos:prepare` (resize, rotate, strip EXIF/GPS), sample draft project, docs
+- [x] `npx new-project` scaffold command
 - [ ] **Owner:** first real project (replace or delete `src/data/projekte/2026-11-beispielprojekt/`)
 - [ ] **Owner:** customer consent for names/quotes/photos
 

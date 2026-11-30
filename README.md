@@ -31,6 +31,7 @@ npm run dev       # dev server at http://localhost:4321
 | `npm run check`          | `astro check` (types) + ESLint + Prettier — the same checks CI runs                             |
 | `npm run fix`            | Auto-fix ESLint and Prettier issues                                                             |
 | `npm run brand:assets`   | Regenerate favicons, OG image and sticker copy from `design/`/`docs/`                           |
+| `npm run project:new`    | Scaffold a new project folder (see [Adding a project](#adding-a-project))                       |
 | `npm run photos:prepare` | Resize project photos to ≤ 2400 px, fix rotation, strip EXIF/GPS (run before committing photos) |
 
 ## Project structure
@@ -87,14 +88,38 @@ src/data/projekte/
     02-fraesen.jpg             # cover first, then sorted by file name
 ```
 
-1. Copy the example folder `src/data/projekte/2026-11-beispielprojekt/` and rename it (date + short slug, lowercase,
-   hyphens, no umlauts: `ae`, `oe`, `ue`, `ss`).
-2. Replace the JPEGs with your photos (`.jpg`/`.jpeg`). Name them `01-…`, `02-…` to control the gallery order.
+1. **Scaffold the project** (from the repository root):
+
+   ```sh
+   npx new-project "Tele-Body aus Esche" --category Gitarrenteile --date 2026-10-12
+   # or, equivalently
+   npm run project:new -- "Tele-Body aus Esche" --category Gitarrenteile --date 2026-10-12
+   ```
+
+   This creates `src/data/projekte/2026-10-tele-body-aus-esche/` with an `index.md` template (`draft: true`, all
+   places to fill in marked `TODO`) and a placeholder `cover.jpg`, so the site keeps building.
+
+   | Option             | Default    | Description                                                                |
+   | ------------------ | ---------- | -------------------------------------------------------------------------- |
+   | `"Titel"`          | (asked)    | Project title; the URL slug is derived from it (`ä` → `ae`, `ß` → `ss`, …) |
+   | `-c`, `--category` | (asked)    | `Gitarrenteile`, `Schablonen`, `Werkstattzubehör` or `Sonderanfertigung`   |
+   | `-d`, `--date`     | today      | `YYYY-MM-DD`; also used for the folder name (`YYYY-MM-…`)                  |
+   | `-s`, `--slug`     | from title | Custom URL slug, e.g. `--slug tele-esche` → `/projekte/tele-esche`         |
+   | `-h`, `--help`     |            | Show usage                                                                 |
+
+   Run without arguments (`npx new-project`) to be asked for title, category and date interactively. The command
+   refuses to overwrite an existing folder.
+
+2. Put your photos (`.jpg`/`.jpeg`) into the folder: replace the placeholder `cover.jpg` with the title photo and
+   name the others `01-…`, `02-…` to control the gallery order.
 3. Run **`npm run photos:prepare`**: it shrinks big phone photos to ≤ 2400 px, fixes the rotation and removes
    EXIF data (incl. GPS location). Astro then creates the small web versions (WebP) and a ≈ 2000 px version for the
    gallery viewer at build time.
-4. Edit `index.md` (see below), set `draft: false`, check with `npm run dev` → http://localhost:4321/projekte.
+4. Fill in `index.md` (all `TODO`s, see the reference below), set `draft: false`, and check the result with
+   `npm run dev` → http://localhost:4321/projekte.
 5. Commit and push (or open a PR). The site is redeployed automatically.
+
+`src/data/projekte/2026-11-beispielprojekt/` is a filled-in example of a project (kept as `draft: true`).
 
 Front matter reference:
 

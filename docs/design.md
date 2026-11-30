@@ -188,6 +188,10 @@ Portfolio section: overview at `/projekte`, one page per project at `/projekte/<
   `<dialog>`, no library): ← → keys, swipe, Esc / click outside to close, caption + counter, neighbours preloaded.
   Upstream's viewer reuses the 640 px thumbnail, hence the separate large rendition. Without JS, thumbnails are plain
   links to the large image.
+- **Scaffolding:** `npx new-project "Titel"` / `npm run project:new` (`scripts/new-project.mjs`, exposed via
+  `bin` in `package.json`) creates the folder, a Prettier-formatted `index.md` template (`draft: true`, `TODO`s) and a
+  placeholder `cover.jpg` (the cover is required by the schema, so the build keeps working). The category list is
+  duplicated in the script — keep it in sync with `PROJECT_CATEGORIES` in `src/content.config.ts`.
 - **Social preview:** the cover is passed to AstroWind's `adaptOpenGraphImages` (renders a 1200 × 626 JPEG).
 
 ## Legal / privacy
