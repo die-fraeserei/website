@@ -20,7 +20,7 @@ captions: # optional: Dateiname → Bildunterschrift in der Galerie
 #   quote: …
 #   name: Vorname N.
 #   role: Hobby-Gitarrenbauer
-draft: true # auf false setzen, sobald das Projekt online gehen soll
+draft: false # auf false setzen, sobald das Projekt online gehen soll
 ---
 
 Bei Andreas hab ich meine Ausbildung zum Gitarrenbauer gemacht - darum freut es mich immer besonders, wenn wir zusammen
