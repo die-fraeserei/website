@@ -2,7 +2,7 @@
 title: 'Stahlsaiten Steg Andreas Dill'
 date: 2026-02-14
 category: Gitarrenteile # Gitarrenteile | Schablonen | Werkstattzubehör | Sonderanfertigung
-tags: [ Gitarrensteg ] # z. B. [Esche, Binding]
+tags: [Gitarrensteg] # z. B. [Esche, Binding]
 teaser: Steg mit Steckerl für Stahlsaiten Gitarren
 cover: ./cover.jpg
 coverAlt: Ein Satz Stege aus verschiedenen Hölzern
@@ -11,8 +11,8 @@ facts: # optional, Reihenfolge bleibt erhalten
   Dauer: 2 Wochen
 captions: # optional: Dateiname → Bildunterschrift in der Galerie
   IMG_3669.jpeg: Halterung für 6 Stege
-  IMG_3966.jpeg: Rohlinge auf der Halterung nach dem Planfräsen  
-  IMG_3975.jpeg: Schruppen der Steg-Oberseite  
+  IMG_3966.jpeg: Rohlinge auf der Halterung nach dem Planfräsen
+  IMG_3975.jpeg: Schruppen der Steg-Oberseite
   IMG_4011.jpeg: Schlichten der Steg-Oberseite
   IMG_4047.jpeg: Die fertigen Stege
 
@@ -53,6 +53,5 @@ Die Fräs-Operationen im Einzelnen:
 ![](./IMG_4011.jpeg '500px')
 
 ![](./IMG_4047.jpeg '500px')
-
 
 <!-- Fotos im Text: ![Beschreibung](./01-rohling.jpg) -->
