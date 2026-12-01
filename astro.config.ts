@@ -13,6 +13,7 @@ import compress from 'astro-compress';
 import astrowind from './vendor/integration';
 
 import { readingTimeRemarkPlugin, responsiveTablesRehypePlugin } from './src/utils/frontmatter';
+import { projectImagesRehypePlugin } from './src/utils/rehype-project-images';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -105,7 +106,7 @@ export default defineConfig({
   markdown: {
     processor: unified({
       remarkPlugins: [readingTimeRemarkPlugin],
-      rehypePlugins: [responsiveTablesRehypePlugin],
+      rehypePlugins: [responsiveTablesRehypePlugin, projectImagesRehypePlugin],
     }),
     shikiConfig: {
       // Light-only site: single code theme.

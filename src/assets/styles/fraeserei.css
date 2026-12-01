@@ -32,3 +32,20 @@ h2.font-heading {
 #header.scroll > div:first-child {
   box-shadow: 0 0.375rem 1.5rem 0 rgb(92 48 16 / 10%);
 }
+
+/* Project story photos with an explicit width, e.g. ![…](./foto.jpg "500px") – see src/utils/rehype-project-images.ts.
+   The width attribute sets the size; shrink on small screens, keep the aspect ratio, centre in the column. */
+.prose img.fr-img-sized {
+  max-width: 100%;
+  height: auto;
+  margin-inline: auto;
+}
+
+/* Story photos that open in the gallery viewer on click (ProjectGallery.astro). */
+.prose img.fr-zoomable {
+  cursor: zoom-in;
+}
+.prose img.fr-zoomable:focus-visible {
+  outline: 3px solid var(--aw-color-primary);
+  outline-offset: 3px;
+}

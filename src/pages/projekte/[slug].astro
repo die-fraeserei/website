@@ -73,7 +73,7 @@ const metadata = {
     {project.data.draft && <p class="mt-2 text-sm font-semibold text-red-700">Entwurf – nur lokal sichtbar</p>}
 
     <div class="mt-8 grid gap-10 lg:grid-cols-12">
-      <div class="lg:col-span-8 prose prose-lg max-w-none prose-headings:font-heading prose-headings:uppercase prose-headings:text-heading prose-p:text-default prose-li:text-default prose-strong:text-heading prose-li:marker:text-secondary prose-headings:leading-tight prose-a:text-primary prose-img:rounded-xl prose-img:shadow-md prose-img:w-full">
+      <div class="lg:col-span-8 prose prose-lg max-w-none prose-headings:font-heading prose-headings:uppercase prose-headings:text-heading prose-p:text-default prose-li:text-default prose-strong:text-heading prose-li:marker:text-secondary prose-headings:leading-tight prose-a:text-primary prose-img:rounded-xl prose-img:shadow-md [&_img:not(.fr-img-sized)]:w-full">
         <p class="lead text-xl text-muted">{teaser}</p>
         <Content />
       </div>

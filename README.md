@@ -139,6 +139,18 @@ Front matter reference:
 
 The Markdown body is the project story. Photos can be placed in the text with `![Beschreibung](./01-rohling.jpg)`.
 
+**Photos in the story text:**
+
+- Every photo in the text can be clicked and opens in the gallery viewer (it must be a JPEG in the project folder).
+- By default a photo spans the full text column. To show it smaller, put the width in px as the image title:
+
+  ```md
+  ![Halterung für 6 Stege](./IMG_3669.jpeg "500px")
+  ```
+
+  Astro then generates the photo at 500 px (plus a 1000 px version for high-resolution screens), centred in the
+  column; on phones it shrinks to the screen width. Any other title text is kept as a normal image title.
+
 ## Deployment
 
 Every push to `main` triggers `.github/workflows/deploy.yml`, which builds the site and publishes `dist/` to GitHub

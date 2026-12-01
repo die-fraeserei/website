@@ -24,6 +24,7 @@ Architecture and decisions: see [`design.md`](design.md).
 - [x] "Neueste Projekte" on the home page, "Projekte" in header/footer (active on sub-pages)
 - [x] `npm run photos:prepare` (resize, rotate, strip EXIF/GPS), sample draft project, docs
 - [x] `npx new-project` scaffold command
+- [x] Story photos: zoom into the gallery viewer on click, optional width via image title (`"500px"`)
 - [ ] **Owner:** first real project (replace or delete `src/data/projekte/2026-11-beispielprojekt/`)
 - [ ] **Owner:** customer consent for names/quotes/photos
 
@@ -40,7 +41,6 @@ Roughly in priority order.
 
 ### Features
 
-- [ ] Projects: inline story photos open the gallery viewer too
 - [ ] Projects: filter overview by category; pagination once there are many projects
 - [ ] Projects: structured data (`CreativeWork`) and per-project OG description tuning
 - [ ] Contact form (e.g. Web3Forms/Formspree or own endpoint) with spam protection; update Datenschutz

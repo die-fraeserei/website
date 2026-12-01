@@ -64,6 +64,7 @@ Keep changes to upstream files minimal and list every one here, so upstream fixe
 | `src/layouts/Layout.astro`               | Removed `ApplyColorMode`, added `<Font>` for Barlow Condensed, removed Unsplash preconnect      |
 | `src/layouts/PageLayout.astro`           | No announcement bar, no RSS/theme toggle in header, uses our footer                             |
 | `src/assets/styles/tailwind.css`         | Imports `fraeserei.css`                                                                         |
+| `astro.config.ts` (markdown)             | Registers `projectImagesRehypePlugin` (`src/utils/rehype-project-images.ts`)                    |
 | `src/content.config.ts`                  | Added the `projekte` collection                                                                 |
 | `src/components/widgets/Header.astro`    | `isActive` (server + client script) also matches sub-pages, e.g. `/projekte/<slug>`             |
 | `vendor/integration/utils/loadConfig.ts` | Named import `{ load }` from `js-yaml` (v5 has no default export)                               |
@@ -188,6 +189,12 @@ Portfolio section: overview at `/projekte`, one page per project at `/projekte/<
   `<dialog>`, no library): ← → keys, swipe, Esc / click outside to close, caption + counter, neighbours preloaded.
   Upstream's viewer reuses the 640 px thumbnail, hence the separate large rendition. Without JS, thumbnails are plain
   links to the large image.
+- **Photos in the story text:** `src/utils/rehype-project-images.ts` (rehype plugin, runs before Astro's own
+  `rehype-images`) marks every local image in a project's Markdown with `data-fr-zoom="<file name>"`; the gallery
+  script opens the matching gallery photo in the viewer on click (keyboard accessible). An image title like
+  `"500px"` becomes `width: 500` + `densities: [1, 2]` for `getImage()` and the class `fr-img-sized` (centred,
+  `max-width: 100%`), so the photo is really generated at that size instead of only scaled by CSS. Plain Markdown,
+  no MDX needed.
 - **Scaffolding:** `npx new-project "Titel"` / `npm run project:new` (`scripts/new-project.mjs`, exposed via
   `bin` in `package.json`) creates the folder, a Prettier-formatted `index.md` template (`draft: true`, `TODO`s) and a
   placeholder `cover.jpg` (the cover is required by the schema, so the build keeps working). The category list is
