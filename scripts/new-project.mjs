@@ -98,7 +98,7 @@ coverAlt: TODO – was ist auf dem Titelbild zu sehen?
 facts: # optional, Reihenfolge bleibt erhalten
   Material: TODO
   Dauer: TODO
-# captions: # optional: Dateiname → Bildunterschrift in der Galerie
+# captions: # optional: Dateiname → Bildunterschrift (Galerie und unter dem Foto im Text)
 #   01-rohling.jpg: Der verleimte Rohling
 # testimonial: # optional, nur mit Einverständnis des Kunden
 #   quote: …

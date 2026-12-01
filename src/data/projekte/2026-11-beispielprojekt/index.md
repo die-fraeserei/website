@@ -36,6 +36,6 @@ Zwischenüberschriften, **Hervorhebungen** und Listen funktionieren wie gewohnt 
 - E-Fach und Kabelkanal von hinten
 - Binding-Nut mit einem 2-mm-Fräser
 
-![Erste Aufspannung](./02-fraesen.jpg)
+![Erste Aufspannung](./02-fraesen.jpg '500px')
 
 Zum Schluss ein paar Worte zum Ergebnis.

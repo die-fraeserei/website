@@ -123,19 +123,19 @@ src/data/projekte/
 
 Front matter reference:
 
-| Field         | Required | Description                                                                            |
-| ------------- | -------- | -------------------------------------------------------------------------------------- |
-| `title`       | yes      | Project title                                                                          |
-| `date`        | yes      | `YYYY-MM-DD`; newest first in all lists                                                |
-| `category`    | yes      | `Gitarrenteile`, `Schablonen`, `Werkstattzubehör` or `Sonderanfertigung`               |
-| `tags`        | no       | List of chips, e.g. `[Esche, Binding]`                                                 |
-| `teaser`      | yes      | 1–2 sentences for the overview, home page and as page description                      |
-| `cover`       | yes      | Title photo, e.g. `./cover.jpg` (the build fails if the file is missing)               |
-| `coverAlt`    | yes      | Description of the title photo (accessibility)                                         |
-| `facts`       | no       | Key/value pairs for the fact box, in the given order (`Kunde`, `Material`, `Dauer`, …) |
-| `captions`    | no       | File name → caption in the gallery (also used as alt text)                             |
-| `testimonial` | no       | `quote`, `name`, optional `role` → "Stimme des Kunden" block (only with consent!)      |
-| `draft`       | no       | `true` hides the project on the live site (still visible in `npm run dev`)             |
+| Field         | Required | Description                                                                                |
+| ------------- | -------- | ------------------------------------------------------------------------------------------ |
+| `title`       | yes      | Project title                                                                              |
+| `date`        | yes      | `YYYY-MM-DD`; newest first in all lists                                                    |
+| `category`    | yes      | `Gitarrenteile`, `Schablonen`, `Werkstattzubehör` or `Sonderanfertigung`                   |
+| `tags`        | no       | List of chips, e.g. `[Esche, Binding]`                                                     |
+| `teaser`      | yes      | 1–2 sentences for the overview, home page and as page description                          |
+| `cover`       | yes      | Title photo, e.g. `./cover.jpg` (the build fails if the file is missing)                   |
+| `coverAlt`    | yes      | Description of the title photo (accessibility)                                             |
+| `facts`       | no       | Key/value pairs for the fact box, in the given order (`Kunde`, `Material`, `Dauer`, …)     |
+| `captions`    | no       | File name → caption: shown in the gallery viewer and below the photo in the text; alt text |
+| `testimonial` | no       | `quote`, `name`, optional `role` → "Stimme des Kunden" block (only with consent!)          |
+| `draft`       | no       | `true` hides the project on the live site (still visible in `npm run dev`)                 |
 
 The Markdown body is the project story. Photos can be placed in the text with `![Beschreibung](./01-rohling.jpg)`.
 
@@ -150,6 +150,17 @@ The Markdown body is the project story. Photos can be placed in the text with `!
 
   Astro then generates the photo at 500 px (plus a 1000 px version for high-resolution screens), centred in the
   column; on phones it shrinks to the screen width. Any other title text is kept as a normal image title.
+
+- To show a description **below the photo**, add it to `captions` in the front matter (file name → text, starting
+  at the beginning of the line, not indented under `facts`):
+
+  ```yaml
+  captions:
+    IMG_3669.jpeg: Halterung für 6 Stege
+  ```
+
+  The same text appears in the gallery viewer and serves as alt text. A caption is shown below a photo in the text
+  when the photo stands in its own paragraph (an empty line before and after).
 
 ## Deployment
 

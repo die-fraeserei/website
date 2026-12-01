@@ -175,7 +175,9 @@ Portfolio section: overview at `/projekte`, one page per project at `/projekte/<
   out in production (`getProjects()` in `src/utils/projects.ts`) but shown in `npm run dev`.
 - **Gallery images:** _all_ JPEGs in the project folder, collected at build time with `import.meta.glob`
   (`getProjectImages()`); cover first, then by file name (numeric-aware). Captions are optional
-  (`captions` map in the front matter) and double as alt text; otherwise a generic alt text is generated.
+  (`captions` map in the front matter) and double as alt text; otherwise a generic alt text is generated. A
+  story photo standing in its own paragraph is wrapped in `<figure class="fr-figure">` with the caption as
+  `<figcaption>` (same plugin as below; `max-width` follows an explicit photo width).
   Chosen over an explicit list in the front matter because adding a photo should be "drop the file in the folder".
 - **Image pipeline:** originals are prepared by `npm run photos:prepare` (≤ 2400 px long edge, EXIF rotation applied,
   all metadata incl. GPS removed, mozjpeg q85; idempotent) to keep the repo small and avoid leaking locations.
