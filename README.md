@@ -23,14 +23,16 @@ npm run dev       # dev server at http://localhost:4321
 
 ## Scripts
 
-| Command                | What it does                                                          |
-| ---------------------- | --------------------------------------------------------------------- |
-| `npm run dev`          | Start the dev server with hot reload                                  |
-| `npm run build`        | Production build into `dist/`                                         |
-| `npm run preview`      | Serve the production build locally                                    |
-| `npm run check`        | `astro check` (types) + ESLint + Prettier — the same checks CI runs   |
-| `npm run fix`          | Auto-fix ESLint and Prettier issues                                   |
-| `npm run brand:assets` | Regenerate favicons, OG image and sticker copy from `design/`/`docs/` |
+| Command                  | What it does                                                                                    |
+| ------------------------ | ----------------------------------------------------------------------------------------------- |
+| `npm run dev`            | Start the dev server with hot reload                                                            |
+| `npm run build`          | Production build into `dist/`                                                                   |
+| `npm run preview`        | Serve the production build locally                                                              |
+| `npm run check`          | `astro check` (types) + ESLint + Prettier — the same checks CI runs                             |
+| `npm run fix`            | Auto-fix ESLint and Prettier issues                                                             |
+| `npm run brand:assets`   | Regenerate favicons, OG image and sticker copy from `design/`/`docs/`                           |
+| `npm run project:new`    | Scaffold a new project folder (see [Adding a project](#adding-a-project))                       |
+| `npm run photos:prepare` | Resize project photos to ≤ 2400 px, fix rotation, strip EXIF/GPS (run before committing photos) |
 
 ## Project structure
 
@@ -42,16 +44,20 @@ npm run dev       # dev server at http://localhost:4321
 design/logo-mark.svg        # source of the simplified logo mark
 docs/                       # design.md, plan.md, sticker.png (original artwork)
 public/CNAME                # custom domain for GitHub Pages
-scripts/                    # generate-brand-assets.mjs
+scripts/                    # generate-brand-assets.mjs, prepare-photos.mjs
 src/
   config.yaml               # site settings (name, URL, SEO, language, blog off, light-only)
   navigation.ts             # header + footer links
   data/business.ts          # business/contact/legal data (single source of truth)
+  data/projekte/<folder>/   # one folder per project: index.md + JPEG photos
   components/CustomStyles.astro      # colour + font tokens
   components/Logo.astro              # header logo (SVG mark + wordmark)
-  components/fraeserei/              # our own components (footer, about, contact)
+  components/fraeserei/              # our own components (footer, about, contact, projects, gallery)
+  utils/projects.ts                  # project queries + gallery image lookup
   assets/styles/fraeserei.css        # our Tailwind additions
   pages/index.astro                  # home page (hero, services, about, contact)
+  pages/projekte/index.astro         # project overview (/projekte)
+  pages/projekte/[slug].astro        # project pages (/projekte/<slug>)
   pages/impressum.astro, datenschutz.astro, 404.astro
 vendor/integration/         # AstroWind's config loader (upstream code)
 ```
@@ -68,6 +74,100 @@ Everything else under `src/` is AstroWind template code; we change it as little 
 - **Logo:** edit `design/logo-mark.svg`, update the inline copy in `src/components/Logo.astro`, then run
   `npm run brand:assets`.
 
+## Adding a project
+
+Projects are shown at [`/projekte`](https://die-fraeserei.de/projekte), each with its own page, and the newest three
+appear on the home page. Each project is **one folder** in `src/data/projekte/`:
+
+```
+src/data/projekte/
+  2026-10-tele-body-esche/     # YYYY-MM[-DD]-<slug>  →  URL /projekte/tele-body-esche
+    index.md                   # front matter + story (Markdown)
+    cover.jpg                  # title photo
+    01-rohling.jpg             # JPEGs not used in the story appear in the gallery
+    02-fraesen.jpg             # below it, sorted by file name
+```
+
+1. **Scaffold the project** (from the repository root):
+
+   ```sh
+   npx new-project "Tele-Body aus Esche" --category Gitarrenteile --date 2026-10-12
+   # or, equivalently
+   npm run project:new -- "Tele-Body aus Esche" --category Gitarrenteile --date 2026-10-12
+   ```
+
+   This creates `src/data/projekte/2026-10-tele-body-aus-esche/` with an `index.md` template (`draft: true`, all
+   places to fill in marked `TODO`) and a placeholder `cover.jpg`, so the site keeps building.
+
+   | Option             | Default    | Description                                                                |
+   | ------------------ | ---------- | -------------------------------------------------------------------------- |
+   | `"Titel"`          | (asked)    | Project title; the URL slug is derived from it (`ä` → `ae`, `ß` → `ss`, …) |
+   | `-c`, `--category` | (asked)    | `Gitarrenteile`, `Schablonen`, `Werkstattzubehör` or `Sonderanfertigung`   |
+   | `-d`, `--date`     | today      | `YYYY-MM-DD`; also used for the folder name (`YYYY-MM-…`)                  |
+   | `-s`, `--slug`     | from title | Custom URL slug, e.g. `--slug tele-esche` → `/projekte/tele-esche`         |
+   | `-h`, `--help`     |            | Show usage                                                                 |
+
+   Run without arguments (`npx new-project`) to be asked for title, category and date interactively. The command
+   refuses to overwrite an existing folder.
+
+2. Put your photos (`.jpg`/`.jpeg`) into the folder: replace the placeholder `cover.jpg` with the title photo and
+   name the others `01-…`, `02-…` to control the gallery order. The gallery only shows the photos that are not
+   already on the page (cover and photos in the story text); the viewer browses all of them in reading order.
+3. Run **`npm run photos:prepare`**: it shrinks big phone photos to ≤ 2400 px, fixes the rotation and removes
+   EXIF data (incl. GPS location). Astro then creates the small web versions (WebP) and a ≈ 2000 px version for the
+   gallery viewer at build time.
+4. Fill in `index.md` (all `TODO`s, see the reference below), set `draft: false`, and check the result with
+   `npm run dev` → http://localhost:4321/projekte.
+5. Commit and push (or open a PR). The site is redeployed automatically.
+
+`src/data/projekte/2026-11-beispielprojekt/` is a filled-in example of a project (kept as `draft: true`).
+
+Front matter reference:
+
+| Field         | Required | Description                                                                                |
+| ------------- | -------- | ------------------------------------------------------------------------------------------ |
+| `title`       | yes      | Project title                                                                              |
+| `date`        | yes      | `YYYY-MM-DD`; newest first in all lists                                                    |
+| `category`    | yes      | `Gitarrenteile`, `Schablonen`, `Werkstattzubehör` or `Sonderanfertigung`                   |
+| `tags`        | no       | List of chips, e.g. `[Esche, Binding]`                                                     |
+| `teaser`      | yes      | 1–2 sentences for the overview, home page and as page description                          |
+| `cover`       | yes      | Title photo, e.g. `./cover.jpg` (the build fails if the file is missing)                   |
+| `coverAlt`    | yes      | Description of the title photo (accessibility)                                             |
+| `facts`       | no       | Key/value pairs for the fact box, in the given order (`Kunde`, `Material`, `Dauer`, …)     |
+| `captions`    | no       | File name → caption: shown in the gallery viewer and below the photo in the text; alt text |
+| `testimonial` | no       | `quote`, `name`, optional `role` → "Stimme des Kunden" block (only with consent!)          |
+| `draft`       | no       | `true` hides the project on the live site (still visible in `npm run dev`)                 |
+
+The Markdown body is the project story. Photos can be placed in the text with `![Beschreibung](./01-rohling.jpg)`.
+
+**Photos in the story text:**
+
+- Every photo in the text (and the cover) can be clicked and opens in the gallery viewer (it must be a JPEG in the
+  project folder). Photos used in the text are left out of the gallery grid below, so nothing is shown twice.
+- By default a photo spans the full text column. To show it smaller, put the width in px as the image title:
+
+  ```md
+  ![Halterung für 6 Stege](./IMG_3669.jpeg '500px')
+  ```
+
+  Astro then generates the photo at 500 px (plus a 1000 px version for high-resolution screens), centred in the
+  column; on phones it shrinks to the screen width. Any other title text is kept as a normal image title.
+
+- To show a description **below the photo**, add it to `captions` in the front matter (file name → text, starting
+  at the beginning of the line, not indented under `facts`):
+
+  ```yaml
+  captions:
+    IMG_3669.jpeg: Halterung für 6 Stege
+  ```
+
+  The same text appears in the gallery viewer and serves as alt text. A caption is shown below a photo in the text
+  when the photo stands in its own paragraph (an empty line before and after).
+
+> **Note:** Astro caches the rendered Markdown in `.astro/data-store.json`. A change to
+> `src/utils/rehype-project-images.ts` clears that cache automatically (its source hash is part of the config, see
+> `astro.config.ts`). If the dev server ever shows outdated text, restart it with `npm run dev -- --force`.
+
 ## Deployment
 
 Every push to `main` triggers `.github/workflows/deploy.yml`, which builds the site and publishes `dist/` to GitHub
@@ -75,7 +175,8 @@ Pages. Pull requests run `.github/workflows/ci.yml` only.
 
 ### One-time setup
 
-1. GitHub organisation `die-fraeserei`, repository [`die-fraeserei/website`](https://github.com/die-fraeserei/website); push `main`.
+1. GitHub organisation `die-fraeserei`, repository [`die-fraeserei/website`](https://github.com/die-fraeserei/website);
+   push `main`.
 2. **Verify the domain** for the organisation (Org settings → Pages → _Add a domain_) by adding the TXT record GitHub
    shows. This prevents domain takeover.
 3. Repository → Settings → Pages → _Build and deployment_ → Source: **GitHub Actions**.
