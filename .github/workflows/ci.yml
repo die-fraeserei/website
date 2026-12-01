@@ -32,7 +32,8 @@ jobs:
       - name: Install dependencies (exactly as locked)
         run: npm ci
 
-      - name: Check (astro check, ESLint, Prettier)
+      # The same checks run locally before every commit via prek (.pre-commit-config.yaml).
+      - name: Check (astro check, ESLint, Prettier, markdownlint, unit tests)
         run: npm run check
 
       - name: Build

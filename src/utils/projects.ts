@@ -1,5 +1,6 @@
 import type { ImageMetadata } from 'astro';
 import { getCollection, type CollectionEntry } from 'astro:content';
+import { storyImageNames } from '~/utils/story-images';
 
 export type Project = CollectionEntry<'projekte'>;
 
@@ -31,13 +32,6 @@ export const getProjects = async (): Promise<Project[]> => {
 const folderOf = (project: Project): string => (project.filePath ?? '').split('/').slice(-2, -1)[0] ?? '';
 
 const baseName = (fileName: string): string => fileName.replace(/\.[^.]+$/, '');
-
-/** File names of the local photos used in the Markdown story, in order of appearance: ![…](./01-rohling.jpg …). */
-const storyImageNames = (body = ''): string[] =>
-  [...body.replace(/<!--[\s\S]*?-->/g, '').matchAll(/!\[[^\]]*\]\(\s*<?([^)\s>]+)/g)]
-    .map((match) => match[1])
-    .filter((src) => !/^[a-z]+:|^\//i.test(src)) // only local, relative images
-    .map((src) => decodeURI(src).split('/').pop() ?? '');
 
 /**
  * All JPEGs in the project's folder, in reading order: the cover, then the photos used in the story (in order of

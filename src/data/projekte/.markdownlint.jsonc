@@ -1,0 +1,6 @@
+// Project stories: same rules as the rest of the repo (.markdownlint-cli2.jsonc), except that a photo without alt
+// text is fine – rehype-project-images.ts uses its caption from the front matter `captions` as alt text.
+{
+  "extends": "markdownlint/style/prettier",
+  "MD045": false,
+}

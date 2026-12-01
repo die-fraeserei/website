@@ -13,7 +13,7 @@ This document captures the architecture, technical details and design decisions 
 
 ## Architecture overview
 
-```
+```text
  src/ (Astro + Tailwind)  ──npm run build──▶  dist/ (static HTML/CSS/WebP/fonts)
                                                 │
  push to main ─▶ GitHub Actions (deploy.yml) ───┴─▶ GitHub Pages ─▶ https://die-fraeserei.de
@@ -32,7 +32,7 @@ This document captures the architecture, technical details and design decisions 
 
 | Item                | Value                                                                                                                               |
 | ------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| Upstream            | https://github.com/arthelokyo/astrowind                                                                                             |
+| Upstream            | <https://github.com/arthelokyo/astrowind>                                                                                           |
 | Pinned commit       | `14e1a691f80548dcc36370847b1a02c0d0b12821` (2026-09-12, `main`, after tag `v1.0.0-beta.65`; package version `1.0.0-beta.66`)        |
 | Upstream status     | v1 in maintenance mode (dependency updates + bug fixes); v2 announced with an integration that allows updates of template instances |
 | How it was imported | One-time copy of the files (no git history, no upstream remote)                                                                     |
@@ -227,7 +227,17 @@ Portfolio section: overview at `/projekte`, one page per project at `/projekte/<
 
 ## Quality checks
 
-- `npm run check`: `astro check` (TypeScript), ESLint, Prettier — run in CI on every PR.
+- `npm run check`: `astro check` (TypeScript), ESLint, Prettier, markdownlint, unit tests (Vitest) — run in CI on
+  every PR.
+- **Pre-commit hooks with prek** (`.pre-commit-config.yaml`, prek as dev dependency, `npm run hooks:install`): one
+  `local`/`system` hook per `check:*` script, run on the whole repository (`pass_filenames: false`), so local results
+  equal CI results. Chosen over lint-staged (staged files only → can differ from CI) and Husky (needs extra setup).
+  `npm run build` stays CI-only because it is too slow for every commit.
+- **markdownlint** (`markdownlint-cli2`, `.markdownlint-cli2.jsonc`) extends `markdownlint/style/prettier`, so it
+  never disagrees with Prettier. `LICENSE.md` and `.agents/` (template files) are ignored. In `src/data/projekte/`
+  MD045 (alt text) is off: the image plugin uses the caption as alt text.
+- **Unit tests** (Vitest, `vitest.config.ts`, `src/**/*.test.ts`) cover the pure helpers: the project image rehype
+  plugin and `storyImageNames()` (`src/utils/story-images.ts`).
 - `npm run build` must succeed in CI before anything is deployed.
 - Manual check after visual changes: desktop and 390 px mobile width, no horizontal scroll, no external requests
   (`grep -rhoE "https?://[a-zA-Z0-9.-]+" dist`).
