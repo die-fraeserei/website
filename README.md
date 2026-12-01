@@ -145,7 +145,7 @@ The Markdown body is the project story. Photos can be placed in the text with `!
 - By default a photo spans the full text column. To show it smaller, put the width in px as the image title:
 
   ```md
-  ![Halterung für 6 Stege](./IMG_3669.jpeg "500px")
+  ![Halterung für 6 Stege](./IMG_3669.jpeg '500px')
   ```
 
   Astro then generates the photo at 500 px (plus a 1000 px version for high-resolution screens), centred in the

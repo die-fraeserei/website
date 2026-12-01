@@ -4,7 +4,7 @@ import type { RehypePlugin } from '@astrojs/markdown-remark';
  * Rehype plugin for photos in the Markdown story of a project (src/data/projekte/<folder>/index.md).
  *
  * 1. Size: the image title sets a display width in px, e.g.
- *      ![Halterung für 6 Stege](./IMG_3669.jpeg "500px")
+ *      ![Halterung für 6 Stege](./IMG_3669.jpeg '500px')
  *    Astro then generates the photo at that width (plus a 2× version for high-density screens) instead of the
  *    full column width. The title is removed (it would show up as a tooltip). Any other title is kept.
  * 2. Zoom: every local photo gets `data-fr-zoom="<file name>"`, so ProjectGallery.astro can open it in the

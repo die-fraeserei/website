@@ -33,7 +33,7 @@ h2.font-heading {
   box-shadow: 0 0.375rem 1.5rem 0 rgb(92 48 16 / 10%);
 }
 
-/* Project story photos with an explicit width, e.g. ![…](./foto.jpg "500px") – see src/utils/rehype-project-images.ts.
+/* Project story photos with an explicit width, e.g. ![…](./foto.jpg '500px') – see src/utils/rehype-project-images.ts.
    The width attribute sets the size; shrink on small screens, keep the aspect ratio, centre in the column. */
 .prose img.fr-img-sized {
   max-width: 100%;

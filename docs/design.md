@@ -192,7 +192,7 @@ Portfolio section: overview at `/projekte`, one page per project at `/projekte/<
 - **Photos in the story text:** `src/utils/rehype-project-images.ts` (rehype plugin, runs before Astro's own
   `rehype-images`) marks every local image in a project's Markdown with `data-fr-zoom="<file name>"`; the gallery
   script opens the matching gallery photo in the viewer on click (keyboard accessible). An image title like
-  `"500px"` becomes `width: 500` + `densities: [1, 2]` for `getImage()` and the class `fr-img-sized` (centred,
+  `'500px'` becomes `width: 500` + `densities: [1, 2]` for `getImage()` and the class `fr-img-sized` (centred,
   `max-width: 100%`), so the photo is really generated at that size instead of only scaled by CSS. Plain Markdown,
   no MDX needed.
 - **Scaffolding:** `npx new-project "Titel"` / `npm run project:new` (`scripts/new-project.mjs`, exposed via
