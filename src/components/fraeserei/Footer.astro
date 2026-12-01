@@ -1,6 +1,7 @@
 ---
 // Die Fräserei footer: espresso band with cream text. Replaces AstroWind's
 // widgets/Footer.astro (which relies on dark-mode utility classes).
+import { Icon } from 'astro-icon/components';
 import { BUSINESS, phoneHref } from '~/data/business';
 import { getHomePermalink } from '~/utils/permalinks';
 
@@ -25,6 +26,18 @@ const year = new Date().getFullYear();
         {BUSINESS.name}
       </a>
       <p class="mt-2 max-w-sm text-sm">CNC-Frästeile in Holz – Gitarrenteile, Schablonen und Werkstattzubehör.</p>
+      {BUSINESS.instagram && (
+        <a
+          class="mt-4 inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/20 hover:border-accent hover:text-accent"
+          href={BUSINESS.instagram}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Die Fräserei auf Instagram (öffnet in neuem Tab)"
+          title="Instagram"
+        >
+          <Icon name="tabler:brand-instagram" class="h-6 w-6" />
+        </a>
+      )}
     </div>
     {links.map(({ title, links }) => (
       <div class="md:col-span-3">
