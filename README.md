@@ -3,7 +3,7 @@
 Website of **Die Fräserei**, a small CNC milling business making guitar parts and parts for woodworking.
 The site is in German; all development documentation is in English.
 
-- **Live:** https://die-fraeserei.de
+- **Live:** <https://die-fraeserei.de>
 - **Stack:** [Astro 7](https://astro.build) · [Tailwind CSS 4](https://tailwindcss.com) · based on the
   [AstroWind](https://github.com/arthelokyo/astrowind) template
 - **Hosting:** GitHub Pages (deployed by GitHub Actions), custom domain
@@ -17,9 +17,49 @@ The site is in German; all development documentation is in English.
 ## Getting started
 
 ```sh
-npm ci            # install exactly what package-lock.json specifies
-npm run dev       # dev server at http://localhost:4321
+npm ci                  # install exactly what package-lock.json specifies
+npm run hooks:install   # once per clone: run the CI checks before every commit (see below)
+npm run dev             # dev server at http://localhost:4321
 ```
+
+### Git hooks (prek)
+
+[prek](https://prek.j178.dev/) runs the same checks as CI before every commit, so formatting or lint errors are caught
+on your machine instead of failing the PR. prek is a fast, drop-in replacement for
+[pre-commit](https://pre-commit.com/); it is installed as a dev dependency, nothing else to install.
+
+1. Install the hook once per clone (after `npm ci`):
+
+   ```sh
+   npm run hooks:install   # = npx prek install → writes .git/hooks/pre-commit
+   ```
+
+2. Commit as usual. prek runs these hooks (configured in [`.pre-commit-config.yaml`](.pre-commit-config.yaml)):
+
+   | Hook         | npm script               | Checks                                              |
+   | ------------ | ------------------------ | --------------------------------------------------- |
+   | astro check  | `npm run check:astro`    | TypeScript, Astro components, project front matter  |
+   | ESLint       | `npm run check:eslint`   | Code linting                                        |
+   | Prettier     | `npm run check:prettier` | Formatting of code, Markdown, YAML, JSON            |
+   | markdownlint | `npm run check:markdown` | Markdown structure (alt text, code languages, URLs) |
+   | Unit tests   | `npm test`               | Vitest tests (`src/**/*.test.ts`)                   |
+
+   These are exactly the steps of `npm run check`, which CI runs (plus `npm run build`, which is left to CI).
+
+3. If a hook fails, the commit is aborted. Most problems fix themselves with **`npm run fix`** (ESLint, Prettier,
+   markdownlint); then `git add` the changes and commit again.
+
+Useful commands:
+
+```sh
+npx prek run --all-files   # run all hooks without committing
+npx prek run prettier      # run a single hook (ids: astro-check, eslint, prettier, markdownlint, unit-tests)
+git commit --no-verify     # skip the hooks in an emergency (CI will still run the checks)
+npx prek uninstall         # remove the hook
+```
+
+If you prefer a global installation (`brew install prek` or `uv tool install prek`), the same commands work without
+`npx`.
 
 ## Scripts
 
@@ -28,15 +68,17 @@ npm run dev       # dev server at http://localhost:4321
 | `npm run dev`            | Start the dev server with hot reload                                                            |
 | `npm run build`          | Production build into `dist/`                                                                   |
 | `npm run preview`        | Serve the production build locally                                                              |
-| `npm run check`          | `astro check` (types) + ESLint + Prettier — the same checks CI runs                             |
-| `npm run fix`            | Auto-fix ESLint and Prettier issues                                                             |
+| `npm run check`          | `astro check` + ESLint + Prettier + markdownlint + unit tests — the same checks CI and prek run |
+| `npm run fix`            | Auto-fix ESLint, Prettier and markdownlint issues                                               |
+| `npm test`               | Unit tests (Vitest); `npm run test:watch` re-runs them on every change                          |
+| `npm run hooks:install`  | Install the prek Git hook that runs `npm run check` steps before every commit                   |
 | `npm run brand:assets`   | Regenerate favicons, OG image and sticker copy from `design/`/`docs/`                           |
 | `npm run project:new`    | Scaffold a new project folder (see [Adding a project](#adding-a-project))                       |
 | `npm run photos:prepare` | Resize project photos to ≤ 2400 px, fix rotation, strip EXIF/GPS (run before committing photos) |
 
 ## Project structure
 
-```
+```text
 .github/
   workflows/ci.yml          # PRs + main: npm ci → check → build
   workflows/deploy.yml      # main: build → deploy to GitHub Pages
@@ -79,7 +121,7 @@ Everything else under `src/` is AstroWind template code; we change it as little 
 Projects are shown at [`/projekte`](https://die-fraeserei.de/projekte), each with its own page, and the newest three
 appear on the home page. Each project is **one folder** in `src/data/projekte/`:
 
-```
+```text
 src/data/projekte/
   2026-10-tele-body-esche/     # YYYY-MM[-DD]-<slug>  →  URL /projekte/tele-body-esche
     index.md                   # front matter + story (Markdown)
@@ -117,7 +159,7 @@ src/data/projekte/
    EXIF data (incl. GPS location). Astro then creates the small web versions (WebP) and a ≈ 2000 px version for the
    gallery viewer at build time.
 4. Fill in `index.md` (all `TODO`s, see the reference below), set `draft: false`, and check the result with
-   `npm run dev` → http://localhost:4321/projekte.
+   `npm run dev` → <http://localhost:4321/projekte>.
 5. Commit and push (or open a PR). The site is redeployed automatically.
 
 `src/data/projekte/2026-11-beispielprojekt/` is a filled-in example of a project (kept as `draft: true`).

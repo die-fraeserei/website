@@ -1,0 +1,16 @@
+// Markdown linter (markdownlint-cli2): `npm run check:markdown`, also run by prek and CI via `npm run check`.
+{
+  "config": {
+    // Rules that conflict with Prettier (which formats Markdown, incl. line length) are switched off.
+    "extends": "markdownlint/style/prettier",
+  },
+  "globs": ["**/*.md"],
+  "ignores": [
+    "node_modules/**",
+    "dist/**",
+    // Files that came with the AstroWind template, kept as they are.
+    "LICENSE.md",
+    ".agents/**",
+  ],
+  "gitignore": true,
+}

@@ -1,0 +1,34 @@
+# Git hooks, run by prek (https://prek.j178.dev/) before every commit. Setup: README → "Git hooks (prek)".
+#
+# Every hook runs the same npm script as CI (.github/workflows/ci.yml runs `npm run check`), on the whole repository
+# (not only the staged files), so a commit that passes here also passes the checks in CI. prek stashes unstaged changes
+# while the hooks run, so they check exactly what is being committed (untracked files are still included).
+# Only `npm run build` is left to CI, as it takes longer than a commit should.
+repos:
+  - repo: local
+    hooks:
+      - id: astro-check
+        name: astro check (TypeScript, content collections)
+        entry: npm run --silent check:astro
+        language: system
+        pass_filenames: false
+      - id: eslint
+        name: ESLint
+        entry: npm run --silent check:eslint
+        language: system
+        pass_filenames: false
+      - id: prettier
+        name: Prettier (fix with `npm run fix:prettier`)
+        entry: npm run --silent check:prettier
+        language: system
+        pass_filenames: false
+      - id: markdownlint
+        name: markdownlint (fix with `npm run fix:markdown`)
+        entry: npm run --silent check:markdown
+        language: system
+        pass_filenames: false
+      - id: unit-tests
+        name: Unit tests (Vitest)
+        entry: npm run --silent test
+        language: system
+        pass_filenames: false
