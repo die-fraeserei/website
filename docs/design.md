@@ -13,7 +13,7 @@ This document captures the architecture, technical details and design decisions 
 
 ## Architecture overview
 
-```
+```text
  src/ (Astro + Tailwind)  ──npm run build──▶  dist/ (static HTML/CSS/WebP/fonts)
                                                 │
  push to main ─▶ GitHub Actions (deploy.yml) ───┴─▶ GitHub Pages ─▶ https://die-fraeserei.de
@@ -32,7 +32,7 @@ This document captures the architecture, technical details and design decisions 
 
 | Item                | Value                                                                                                                               |
 | ------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| Upstream            | https://github.com/arthelokyo/astrowind                                                                                             |
+| Upstream            | <https://github.com/arthelokyo/astrowind>                                                                                           |
 | Pinned commit       | `14e1a691f80548dcc36370847b1a02c0d0b12821` (2026-09-12, `main`, after tag `v1.0.0-beta.65`; package version `1.0.0-beta.66`)        |
 | Upstream status     | v1 in maintenance mode (dependency updates + bug fixes); v2 announced with an integration that allows updates of template instances |
 | How it was imported | One-time copy of the files (no git history, no upstream remote)                                                                     |
@@ -54,21 +54,24 @@ A git upstream remote with merges was rejected because merges get noisy once the
 
 Keep changes to upstream files minimal and list every one here, so upstream fixes can be compared and applied.
 
-| File                                     | Change                                                                                          |
-| ---------------------------------------- | ----------------------------------------------------------------------------------------------- |
-| `astro.config.ts`                        | Removed MDX/Partytown; added Barlow Condensed font; no remote image domains; single Shiki theme |
-| `src/config.yaml`                        | Site name/URL, German SEO metadata, `language: de`, blog disabled, `theme: light:only`          |
-| `src/components/CustomStyles.astro`      | Fräserei colour tokens + fonts; removed the `.dark` block                                       |
-| `src/components/Logo.astro`              | SVG mark + wordmark                                                                             |
-| `src/components/Favicons.astro`          | `mask-icon` colour                                                                              |
-| `src/layouts/Layout.astro`               | Removed `ApplyColorMode`, added `<Font>` for Barlow Condensed, removed Unsplash preconnect      |
-| `src/layouts/PageLayout.astro`           | No announcement bar, no RSS/theme toggle in header, uses our footer                             |
-| `src/assets/styles/tailwind.css`         | Imports `fraeserei.css`                                                                         |
-| `vendor/integration/utils/loadConfig.ts` | Named import `{ load }` from `js-yaml` (v5 has no default export)                               |
-| `src/navigation.ts`                      | Our header/footer links                                                                         |
-| `src/pages/index.astro`, `404.astro`     | Rewritten (German)                                                                              |
-| `package.json`                           | Name/version/description, `brand:assets` script, pruned dependencies                            |
-| `.gitignore`                             | npm-only note, `.idea/`                                                                         |
+| File                                     | Change                                                                                                                        |
+| ---------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| `astro.config.ts`                        | Removed MDX/Partytown; added Barlow Condensed font; no remote image domains; single Shiki theme                               |
+| `src/config.yaml`                        | Site name/URL, German SEO metadata, `language: de`, blog disabled, `theme: light:only`                                        |
+| `src/components/CustomStyles.astro`      | Fräserei colour tokens + fonts; removed the `.dark` block                                                                     |
+| `src/components/Logo.astro`              | SVG mark + wordmark                                                                                                           |
+| `src/components/Favicons.astro`          | `mask-icon` colour                                                                                                            |
+| `src/layouts/Layout.astro`               | Removed `ApplyColorMode`, added `<Font>` for Barlow Condensed, removed Unsplash preconnect                                    |
+| `src/layouts/PageLayout.astro`           | No announcement bar, no RSS/theme toggle in header, uses our footer                                                           |
+| `src/assets/styles/tailwind.css`         | Imports `fraeserei.css`                                                                                                       |
+| `astro.config.ts` (markdown)             | Registers `projectImagesRehypePlugin` with a `sourceHash` option (invalidates Astro's Markdown cache when the plugin changes) |
+| `src/content.config.ts`                  | Added the `projekte` collection                                                                                               |
+| `src/components/widgets/Header.astro`    | `isActive` (server + client script) also matches sub-pages, e.g. `/projekte/<slug>`                                           |
+| `vendor/integration/utils/loadConfig.ts` | Named import `{ load }` from `js-yaml` (v5 has no default export)                                                             |
+| `src/navigation.ts`                      | Our header/footer links                                                                                                       |
+| `src/pages/index.astro`, `404.astro`     | Rewritten (German)                                                                                                            |
+| `package.json`                           | Name/version/description, `brand:assets` script, pruned dependencies                                                          |
+| `.gitignore`                             | npm-only note, `.idea/`                                                                                                       |
 
 Own files (no upstream counterpart): `src/components/fraeserei/*`, `src/assets/styles/fraeserei.css`,
 `src/data/business.ts`, `src/pages/impressum.astro`, `src/pages/datenschutz.astro`, `design/`, `scripts/`,
@@ -158,9 +161,50 @@ One-page home with anchors plus legal pages:
 | `/datenschutz` | Privacy policy (GitHub Pages hosting, email contact, no cookies/analytics)       |
 | `/404`         | German not-found page (GitHub Pages serves `404.html` automatically)             |
 
-- Formal address ("Sie") throughout.
+- Informal address: "Du/Dich/Dein/Euch" (capitalised). New content must use it; older pages that still use "Sie" are updated by the owner.
 - The blog stays technically available (routes in `src/pages/[...blog]/`, disabled in `config.yaml`). The content
   loader warns that `src/data/post` is empty — expected while the blog is off.
+
+## Projects ("Projekte")
+
+Portfolio section: overview at `/projekte`, one page per project at `/projekte/<slug>`, latest three on the home page.
+
+- **Content model:** Astro content collection `projekte` (`src/content.config.ts`), `glob` loader over
+  `src/data/projekte/*/index.md`. The entry id (= URL slug) is the folder name without its `YYYY-MM[-DD]-` prefix.
+  `cover` uses the `image()` schema helper, so a missing cover fails the build. `draft: true` entries are filtered
+  out in production (`getProjects()` in `src/utils/projects.ts`) but shown in `npm run dev`.
+- **Gallery images:** _all_ JPEGs in the project folder, collected at build time with `import.meta.glob`
+  (`getProjectImages()`); cover first, then by file name (numeric-aware). Captions are optional
+  (`captions` map in the front matter) and double as alt text; otherwise a generic alt text is generated. A
+  story photo standing in its own paragraph is wrapped in `<figure class="fr-figure">` with the caption as
+  `<figcaption>` (same plugin as below; `max-width` follows an explicit photo width).
+  Chosen over an explicit list in the front matter because adding a photo should be "drop the file in the folder".
+- **Image pipeline:** originals are prepared by `npm run photos:prepare` (≤ 2400 px long edge, EXIF rotation applied,
+  all metadata incl. GPS removed, mozjpeg q85; idempotent) to keep the repo small and avoid leaking locations.
+  At build time Astro/Sharp generates WebP thumbnails (320/480 px), list/hero sizes (480–2000 px) and one ≈ 2000 px
+  rendition per photo for the viewer (`getImage()` in `ProjectGallery.astro`).
+- **Layouts** (chosen from mock-ups): overview = zigzag list (`ProjectListItem.astro`, cover 16:9 alternating sides);
+  project page = hero + facts (`src/pages/projekte/[slug].astro`: 21:9 cover, Markdown story with inline photos,
+  sticky `ProjectFacts.astro`, `ProjectGallery.astro`, optional `CustomerVoice.astro`, newer/older links);
+  home teaser = `ProjectsTeaser.astro` (cards, hidden when there are no published projects).
+- **Gallery viewer:** our own `ProjectGallery.astro`, adapted from AstroWind's `widgets/Gallery.astro` (native
+  `<dialog>`, no library): ← → keys, swipe, Esc / click outside to close, caption + counter, neighbours preloaded.
+  Upstream's viewer reuses the 640 px thumbnail, hence the separate large rendition. Without JS, thumbnails are plain
+  links to the large image.
+- **Photos in the story text:** `src/utils/rehype-project-images.ts` (rehype plugin, runs before Astro's own
+  `rehype-images`) marks every local image in a project's Markdown with `data-fr-zoom="<file name>"`; the gallery
+  script opens the matching photo in the viewer on click (keyboard accessible); the hero cover carries the same
+  attribute. `getProjectImages()` finds the story photos by scanning the Markdown body (HTML comments ignored) and
+  marks them and the cover `onPage`: the thumbnail grid leaves them out (no grid at all if every photo is on the
+  page), while the viewer browses all photos in reading order: cover, story photos, remaining photos. An image title like
+  `'500px'` becomes `width: 500` + `densities: [1, 2]` for `getImage()` and the class `fr-img-sized` (centred,
+  `max-width: 100%`), so the photo is really generated at that size instead of only scaled by CSS. Plain Markdown,
+  no MDX needed.
+- **Scaffolding:** `npx new-project "Titel"` / `npm run project:new` (`scripts/new-project.mjs`, exposed via
+  `bin` in `package.json`) creates the folder, a Prettier-formatted `index.md` template (`draft: true`, `TODO`s) and a
+  placeholder `cover.jpg` (the cover is required by the schema, so the build keeps working). The category list is
+  duplicated in the script — keep it in sync with `PROJECT_CATEGORIES` in `src/content.config.ts`.
+- **Social preview:** the cover is passed to AstroWind's `adaptOpenGraphImages` (renders a 1200 × 626 JPEG).
 
 ## Legal / privacy
 
@@ -170,6 +214,8 @@ One-page home with anchors plus legal pages:
 - **Contact** via `mailto:`/`tel:` only. A contact form needs a third-party form service or backend (GitHub Pages is
   static) and an update of the privacy policy (backlog).
 - **Hosting:** GitHub Pages processes visitors' IP addresses (server logs); covered in the privacy policy.
+- **Projects:** names, quotes (`testimonial`) and photos showing customers' instruments are published only with the
+  customer's consent. `photos:prepare` strips EXIF/GPS metadata from photos before they are committed.
 
 ## Hosting & domain
 
@@ -181,7 +227,17 @@ One-page home with anchors plus legal pages:
 
 ## Quality checks
 
-- `npm run check`: `astro check` (TypeScript), ESLint, Prettier — run in CI on every PR.
+- `npm run check`: `astro check` (TypeScript), ESLint, Prettier, markdownlint, unit tests (Vitest) — run in CI on
+  every PR.
+- **Pre-commit hooks with prek** (`.pre-commit-config.yaml`, prek as dev dependency, `npm run hooks:install`): one
+  `local`/`system` hook per `check:*` script, run on the whole repository (`pass_filenames: false`), so local results
+  equal CI results. Chosen over lint-staged (staged files only → can differ from CI) and Husky (needs extra setup).
+  `npm run build` stays CI-only because it is too slow for every commit.
+- **markdownlint** (`markdownlint-cli2`, `.markdownlint-cli2.jsonc`) extends `markdownlint/style/prettier`, so it
+  never disagrees with Prettier. `LICENSE.md` and `.agents/` (template files) are ignored. In `src/data/projekte/`
+  MD045 (alt text) is off: the image plugin uses the caption as alt text.
+- **Unit tests** (Vitest, `vitest.config.ts`, `src/**/*.test.ts`) cover the pure helpers: the project image rehype
+  plugin and `storyImageNames()` (`src/utils/story-images.ts`).
 - `npm run build` must succeed in CI before anything is deployed.
 - Manual check after visual changes: desktop and 390 px mobile width, no horizontal scroll, no external requests
   (`grep -rhoE "https?://[a-zA-Z0-9.-]+" dist`).

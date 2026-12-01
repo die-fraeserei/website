@@ -13,6 +13,7 @@ export const BUSINESS = {
   country: 'Deutschland',
   region: '',
   email: 'michael.lihs@mailbox.org', // TODO: confirm the address exists
+  instagram: 'https://www.instagram.com/dergitarrenbausatz/', // shown as icon in the footer; null hides it
   phone: '0170 1968 533', // TODO: e.g. '+49 123 456789' or keep null to hide it
   // Optional legal details – set to null if not applicable.
   vatId: 'DE438867671', // USt-IdNr. (§ 27a UStG), e.g. 'DE123456789'
