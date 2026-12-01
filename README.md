@@ -162,10 +162,9 @@ The Markdown body is the project story. Photos can be placed in the text with `!
   The same text appears in the gallery viewer and serves as alt text. A caption is shown below a photo in the text
   when the photo stands in its own paragraph (an empty line before and after).
 
-> **Dev server shows old output?** Astro caches the rendered Markdown of each project in `.astro/data-store.json` and
-> only re-renders a project when its `index.md` changes. After a change to how Markdown is rendered (e.g.
-> `src/utils/rehype-project-images.ts` or `astro.config.ts`), stop the dev server and start it with
-> `npm run dev -- --force` to clear that cache. CI always builds from scratch.
+> **Note:** Astro caches the rendered Markdown in `.astro/data-store.json`. A change to
+> `src/utils/rehype-project-images.ts` clears that cache automatically (its source hash is part of the config, see
+> `astro.config.ts`). If the dev server ever shows outdated text, restart it with `npm run dev -- --force`.
 
 ## Deployment
 

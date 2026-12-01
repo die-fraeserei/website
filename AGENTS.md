@@ -20,8 +20,9 @@ copy of the AstroWind template, deployed to GitHub Pages.
 | `npm run photos:prepare` | Resize/rotate project photos, strip EXIF/GPS   |
 
 Always run `npm run check && npm run build` after changes.
-After changing Markdown rendering (`src/utils/rehype-project-images.ts`, `astro.config.ts`), restart the dev server
-with `npm run dev -- --force`: Astro caches rendered Markdown in `.astro/data-store.json` per file content.
+New rehype/remark plugins that change rendered Markdown should get a `sourceHash` option like
+`projectImagesRehypePlugin` in `astro.config.ts`, so Astro's Markdown cache (`.astro/data-store.json`) is cleared
+when they change. Fallback: `npm run dev -- --force`.
 
 ## Conventions
 

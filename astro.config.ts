@@ -1,4 +1,6 @@
 import path from 'path';
+import { createHash } from 'crypto';
+import { readFileSync } from 'fs';
 import { fileURLToPath } from 'url';
 
 import { defineConfig, fontProviders } from 'astro/config';
@@ -16,6 +18,15 @@ import { readingTimeRemarkPlugin, responsiveTablesRehypePlugin } from './src/uti
 import { projectImagesRehypePlugin } from './src/utils/rehype-project-images';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
+
+// Astro caches rendered Markdown (.astro/data-store.json) and only clears that cache when the serialisable part of
+// this config changes – plugin functions are ignored. Passing a hash of our plugin's source as an option makes every
+// change to the plugin invalidate the cache automatically (no `astro dev --force` needed).
+const sourceHash = (file: string) =>
+  createHash('sha256')
+    .update(readFileSync(path.resolve(__dirname, file)))
+    .digest('hex')
+    .slice(0, 12);
 
 export default defineConfig({
   output: 'static',
@@ -106,7 +117,10 @@ export default defineConfig({
   markdown: {
     processor: unified({
       remarkPlugins: [readingTimeRemarkPlugin],
-      rehypePlugins: [responsiveTablesRehypePlugin, projectImagesRehypePlugin],
+      rehypePlugins: [
+        responsiveTablesRehypePlugin,
+        [projectImagesRehypePlugin, { sourceHash: sourceHash('src/utils/rehype-project-images.ts') }],
+      ],
     }),
     shikiConfig: {
       // Light-only site: single code theme.
