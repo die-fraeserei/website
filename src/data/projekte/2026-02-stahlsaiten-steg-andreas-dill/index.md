@@ -11,6 +11,7 @@ facts: # optional, Reihenfolge bleibt erhalten
   Dauer: 2 Wochen
 captions: # optional: Dateiname → Bildunterschrift in der Galerie
   IMG_3669.jpeg: Halterung für 6 Stege
+  IMG_3731.jpeg: Erster Prototyp
   IMG_3966.jpeg: Rohlinge auf der Halterung nach dem Planfräsen
   IMG_3975.jpeg: Schruppen der Steg-Oberseite
   IMG_4011.jpeg: Schlichten der Steg-Oberseite
@@ -27,7 +28,7 @@ Bei Andreas hab ich meine Ausbildung zum Gitarrenbauer gemacht - darum freut es 
 arbeiten. Die Stege habe ich schon während meiner Ausbildung "von Hand" gefertigt. Ausgehend von einem vorhandenen Steg
 habe ich das CAD Modell in Fusion gezeichnet und dann das CAM für die CNC-Fertigung.
 
-![Halterung für 6 Stege](./IMG_3669.jpeg '500px')
+![Erster Prototyp](./IMG_3731.jpeg '500px')
 
 Die Idee war es, eine Halterung für 6 Stege zu haben, so dass 6 Stege auf einmal gefräst werden können. Da ein Steg
 6 verschiedene Werkzeuge benötigt, können die Stege so wirtschaftlicher gefräst werden, weil immer nur nach 6 Stegen
