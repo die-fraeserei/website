@@ -84,8 +84,8 @@ src/data/projekte/
   2026-10-tele-body-esche/     # YYYY-MM[-DD]-<slug>  →  URL /projekte/tele-body-esche
     index.md                   # front matter + story (Markdown)
     cover.jpg                  # title photo
-    01-rohling.jpg             # every JPEG in the folder appears in the gallery,
-    02-fraesen.jpg             # cover first, then sorted by file name
+    01-rohling.jpg             # JPEGs not used in the story appear in the gallery
+    02-fraesen.jpg             # below it, sorted by file name
 ```
 
 1. **Scaffold the project** (from the repository root):
@@ -111,7 +111,8 @@ src/data/projekte/
    refuses to overwrite an existing folder.
 
 2. Put your photos (`.jpg`/`.jpeg`) into the folder: replace the placeholder `cover.jpg` with the title photo and
-   name the others `01-…`, `02-…` to control the gallery order.
+   name the others `01-…`, `02-…` to control the gallery order. The gallery only shows the photos that are not
+   already on the page (cover and photos in the story text); the viewer browses all of them in reading order.
 3. Run **`npm run photos:prepare`**: it shrinks big phone photos to ≤ 2400 px, fixes the rotation and removes
    EXIF data (incl. GPS location). Astro then creates the small web versions (WebP) and a ≈ 2000 px version for the
    gallery viewer at build time.
@@ -141,7 +142,8 @@ The Markdown body is the project story. Photos can be placed in the text with `!
 
 **Photos in the story text:**
 
-- Every photo in the text can be clicked and opens in the gallery viewer (it must be a JPEG in the project folder).
+- Every photo in the text (and the cover) can be clicked and opens in the gallery viewer (it must be a JPEG in the
+  project folder). Photos used in the text are left out of the gallery grid below, so nothing is shown twice.
 - By default a photo spans the full text column. To show it smaller, put the width in px as the image title:
 
   ```md

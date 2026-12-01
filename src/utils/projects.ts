@@ -9,6 +9,10 @@ export interface ProjectImage {
   name: string;
   caption?: string;
   alt: string;
+  /** The project's cover photo (shown as the page hero). */
+  cover: boolean;
+  /** Shown on the page itself (the cover or a photo in the story), so the gallery grid leaves it out. */
+  onPage: boolean;
 }
 
 // Every JPEG in every project folder, resolved at build time (Astro optimises them).
@@ -28,23 +32,42 @@ const folderOf = (project: Project): string => (project.filePath ?? '').split('/
 
 const baseName = (fileName: string): string => fileName.replace(/\.[^.]+$/, '');
 
-/** All JPEGs in the project's folder: the cover first, then the others sorted by file name. */
+/** File names of the local photos used in the Markdown story, in order of appearance: ![…](./01-rohling.jpg …). */
+const storyImageNames = (body = ''): string[] =>
+  [...body.replace(/<!--[\s\S]*?-->/g, '').matchAll(/!\[[^\]]*\]\(\s*<?([^)\s>]+)/g)]
+    .map((match) => match[1])
+    .filter((src) => !/^[a-z]+:|^\//i.test(src)) // only local, relative images
+    .map((src) => decodeURI(src).split('/').pop() ?? '');
+
+/**
+ * All JPEGs in the project's folder, in reading order: the cover, then the photos used in the story (in order of
+ * appearance), then the remaining photos sorted by file name. The viewer browses all of them; the gallery grid only
+ * shows the ones with `onPage: false`.
+ */
 export const getProjectImages = (project: Project): ProjectImage[] => {
   const { title, cover, coverAlt, captions = {} } = project.data;
   const prefix = `/src/data/projekte/${folderOf(project)}/`;
   // The resolved cover URL contains the original base name (dev: /@fs/…/cover.jpg, build: /_astro/cover.<hash>.jpg).
   const isCover = (name: string) => cover.src.includes(`/${baseName(name)}.`);
+  const story = storyImageNames(project.body);
+  // Sort key: cover → -1, story photos → position in the text, others → after all story photos.
+  const rank = (name: string) => (isCover(name) ? -1 : story.includes(name) ? story.indexOf(name) : story.length);
 
-  const images = Object.entries(allImages)
+  return Object.entries(allImages)
     .filter(([path]) => path.startsWith(prefix))
     .map(([path, src]) => {
       const name = path.slice(prefix.length);
       const caption = captions[name] ?? (isCover(name) ? coverAlt : undefined);
-      return { src, name, caption, alt: caption ?? `${title} – Foto ${baseName(name)}`, cover: isCover(name) };
+      return {
+        src,
+        name,
+        caption,
+        alt: caption ?? `${title} – Foto ${baseName(name)}`,
+        cover: isCover(name),
+        onPage: rank(name) < story.length,
+      };
     })
-    .sort((a, b) => Number(b.cover) - Number(a.cover) || a.name.localeCompare(b.name, 'de', { numeric: true }));
-
-  return images.map(({ cover: _cover, ...image }) => image);
+    .sort((a, b) => rank(a.name) - rank(b.name) || a.name.localeCompare(b.name, 'de', { numeric: true }));
 };
 
 /** Neighbours in the (newest-first) list: `newer` and `older` project, if any. */

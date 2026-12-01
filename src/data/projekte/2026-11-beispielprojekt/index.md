@@ -1,7 +1,7 @@
 ---
 # Sample project – a template to copy. `draft: true` keeps it off the live site (visible in `npm run dev` only).
-# Folder name: YYYY-MM-<slug> → URL /projekte/<slug>. Every JPEG in this folder appears in the gallery
-# (sorted by file name). Run `npm run photos:prepare` after adding photos.
+# Folder name: YYYY-MM-<slug> → URL /projekte/<slug>. Every JPEG in this folder that is not used as cover or
+# in the text below appears in the gallery (sorted by file name). Run `npm run photos:prepare` after adding photos.
 title: Beispielprojekt
 date: 2026-11-20
 category: Gitarrenteile # Gitarrenteile | Schablonen | Werkstattzubehör | Sonderanfertigung

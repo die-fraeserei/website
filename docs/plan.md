@@ -19,7 +19,7 @@ Architecture and decisions: see [`design.md`](design.md).
 
 ## Iteration 2 — Projekte
 
-- [x] Content collection `projekte` (folder per project, all JPEGs → gallery), utilities
+- [x] Content collection `projekte` (folder per project, JPEGs not on the page → gallery), utilities
 - [x] Overview `/projekte` (zigzag), project page (hero + facts, gallery with viewer, customer voice, newer/older)
 - [x] "Neueste Projekte" on the home page, "Projekte" in header/footer (active on sub-pages)
 - [x] `npm run photos:prepare` (resize, rotate, strip EXIF/GPS), sample draft project, docs

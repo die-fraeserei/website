@@ -41,11 +41,11 @@ h2.font-heading {
   margin-inline: auto;
 }
 
-/* Story photos that open in the gallery viewer on click (ProjectGallery.astro). */
-.prose img.fr-zoomable {
+/* Photos on a project page (cover, story photos) that open in the gallery viewer on click (ProjectGallery.astro). */
+img.fr-zoomable {
   cursor: zoom-in;
 }
-.prose img.fr-zoomable:focus-visible {
+img.fr-zoomable:focus-visible {
   outline: 3px solid var(--aw-color-primary);
   outline-offset: 3px;
 }
