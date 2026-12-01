@@ -12,6 +12,7 @@ import type { RehypePlugin } from '@astrojs/markdown-remark';
  * 3. Caption: if the front matter has `captions: { <file name>: <text> }` for a photo that stands in its own
  *    paragraph, the paragraph becomes <figure class="fr-figure"> with the text as <figcaption> below the photo.
  *    The same captions are shown in the gallery viewer, so one entry describes the photo everywhere.
+ * 4. Alt text: a photo without alt text (`![](./foto.jpg)`) gets its caption as alt text, if there is one.
  *
  * Runs before Astro's own `rehype-images` step, which forwards these properties to `getImage()`
  * (`width`, `densities`) and onto the rendered <img> (`data-fr-zoom`, `className`).
@@ -36,13 +37,15 @@ const walk = (node: HastNode, visit: (node: HastNode) => void) => {
 };
 
 /** Sets size and zoom properties; returns the photo's file name, or undefined if it is not a local image. */
-const prepareImage = (img: HastNode): string | undefined => {
+const prepareImage = (img: HastNode, captions: Record<string, unknown>): string | undefined => {
   const properties = img.properties ?? {};
   const { src, title } = properties;
   if (typeof src !== 'string' || /^[a-z]+:|^\//i.test(src)) return undefined; // only local, relative images
 
   const fileName = decodeURI(src).split('/').pop();
   properties['data-fr-zoom'] = fileName;
+  const caption = fileName ? captions[fileName] : undefined;
+  if (!properties.alt && typeof caption === 'string') properties.alt = caption;
 
   const size = typeof title === 'string' ? SIZE_TITLE.exec(title) : null;
   if (size) {
@@ -64,7 +67,7 @@ export const projectImagesRehypePlugin: RehypePlugin = () => (tree, file) => {
     if (!node.children) return;
     node.children = node.children.map((child) => {
       if (isElement(child, 'img')) {
-        prepareImage(child);
+        prepareImage(child, captions);
         return child;
       }
       // A paragraph that only contains one photo → <figure> with caption (if there is one).
@@ -73,7 +76,7 @@ export const projectImagesRehypePlugin: RehypePlugin = () => (tree, file) => {
       if (content.length !== 1 || !isElement(content[0], 'img')) return child;
 
       const img = content[0];
-      const fileName = prepareImage(img);
+      const fileName = prepareImage(img, captions);
       const caption = fileName ? captions[fileName] : undefined;
       if (typeof caption !== 'string' || !caption.trim()) return child;
 
