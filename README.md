@@ -24,7 +24,7 @@ npm run dev       # dev server at http://localhost:4321
 ## Scripts
 
 | Command                  | What it does                                                                                    |
-| ------------------------ | ----------------------------------------------------------------------------------------------- |
+|--------------------------|-------------------------------------------------------------------------------------------------|
 | `npm run dev`            | Start the dev server with hot reload                                                            |
 | `npm run build`          | Production build into `dist/`                                                                   |
 | `npm run preview`        | Serve the production build locally                                                              |
@@ -123,19 +123,19 @@ src/data/projekte/
 
 Front matter reference:
 
-| Field         | Required | Description                                                                                |
-| ------------- | -------- | ------------------------------------------------------------------------------------------ |
-| `title`       | yes      | Project title                                                                              |
-| `date`        | yes      | `YYYY-MM-DD`; newest first in all lists                                                    |
-| `category`    | yes      | `Gitarrenteile`, `Schablonen`, `Werkstattzubehör` or `Sonderanfertigung`                   |
-| `tags`        | no       | List of chips, e.g. `[Esche, Binding]`                                                     |
-| `teaser`      | yes      | 1–2 sentences for the overview, home page and as page description                          |
-| `cover`       | yes      | Title photo, e.g. `./cover.jpg` (the build fails if the file is missing)                   |
-| `coverAlt`    | yes      | Description of the title photo (accessibility)                                             |
-| `facts`       | no       | Key/value pairs for the fact box, in the given order (`Kunde`, `Material`, `Dauer`, …)     |
+| Field         | Required | Description                                                                            |
+|---------------|----------|----------------------------------------------------------------------------------------|
+| `title`       | yes      | Project title                                                                          |
+| `date`        | yes      | `YYYY-MM-DD`; newest first in all lists                                                |
+| `category`    | yes      | `Gitarrenteile`, `Schablonen`, `Werkstattzubehör` or `Sonderanfertigung`               |
+| `tags`        | no       | List of chips, e.g. `[Esche, Binding]`                                                 |
+| `teaser`      | yes      | 1–2 sentences for the overview, home page and as page description                      |
+| `cover`       | yes      | Title photo, e.g. `./cover.jpg` (the build fails if the file is missing)               |
+| `coverAlt`    | yes      | Description of the title photo (accessibility)                                         |
+| `facts`       | no       | Key/value pairs for the fact box, in the given order (`Kunde`, `Material`, `Dauer`, …) |
 | `captions`    | no       | File name → caption: shown in the gallery viewer and below the photo in the text; alt text |
-| `testimonial` | no       | `quote`, `name`, optional `role` → "Stimme des Kunden" block (only with consent!)          |
-| `draft`       | no       | `true` hides the project on the live site (still visible in `npm run dev`)                 |
+| `testimonial` | no       | `quote`, `name`, optional `role` → "Stimme des Kunden" block (only with consent!)      |
+| `draft`       | no       | `true` hides the project on the live site (still visible in `npm run dev`)             |
 
 The Markdown body is the project story. Photos can be placed in the text with `![Beschreibung](./01-rohling.jpg)`.
 
@@ -173,14 +173,15 @@ Pages. Pull requests run `.github/workflows/ci.yml` only.
 
 ### One-time setup
 
-1. GitHub organisation `die-fraeserei`, repository [`die-fraeserei/website`](https://github.com/die-fraeserei/website); push `main`.
+1. GitHub organisation `die-fraeserei`, repository [`die-fraeserei/website`](https://github.com/die-fraeserei/website);
+   push `main`.
 2. **Verify the domain** for the organisation (Org settings → Pages → _Add a domain_) by adding the TXT record GitHub
    shows. This prevents domain takeover.
 3. Repository → Settings → Pages → _Build and deployment_ → Source: **GitHub Actions**.
 4. DNS records at the domain provider:
 
    | Name                                    | Type  | Value                                                                                      |
-   | --------------------------------------- | ----- | ------------------------------------------------------------------------------------------ |
+      | --------------------------------------- | ----- | ------------------------------------------------------------------------------------------ |
    | `@`                                     | A     | `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`                 |
    | `@`                                     | AAAA  | `2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153`, `2606:50c0:8003::153` |
    | `www`                                   | CNAME | `die-fraeserei.github.io.` (the organisation's Pages host)                                 |
