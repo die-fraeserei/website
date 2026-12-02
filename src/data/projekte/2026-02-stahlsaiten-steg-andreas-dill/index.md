@@ -28,7 +28,7 @@ Bei Andreas hab ich meine Ausbildung zum Gitarrenbauer gemacht - darum freut es 
 arbeiten. Die Stege habe ich schon während meiner Ausbildung "von Hand" gefertigt. Ausgehend von einem vorhandenen Steg
 habe ich das CAD Modell in Fusion gezeichnet und dann das CAM für die CNC-Fertigung.
 
-![Erster Prototyp](./IMG_3731.jpeg '500px')
+![Halterung für 6 Stege](./IMG_3669.jpeg '500px')
 
 Die Idee war es, eine Halterung für 6 Stege zu haben, so dass 6 Stege auf einmal gefräst werden können. Da ein Steg
 6 verschiedene Werkzeuge benötigt, können die Stege so wirtschaftlicher gefräst werden, weil immer nur nach 6 Stegen
