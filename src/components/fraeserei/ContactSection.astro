@@ -7,9 +7,11 @@ import { BUSINESS, phoneHref } from '~/data/business';
 
 export interface Props {
   id?: string;
+  /** Tinted background band (for alternating sections on the home page). */
+  band?: boolean;
 }
 
-const { id = 'kontakt' } = Astro.props;
+const { id = 'kontakt', band = false } = Astro.props;
 
 const mailSubject = encodeURIComponent('Anfrage über die-fraeserei.de');
 const items = [
@@ -26,7 +28,11 @@ const items = [
 ];
 ---
 
-<WidgetWrapper id={id} containerClass="max-w-5xl">
+<WidgetWrapper
+  id={id}
+  containerClass="max-w-5xl"
+  bg={band ? '<div class="absolute inset-0 bg-band"></div>' : undefined}
+>
   <Headline
     tagline="Kontakt"
     title="Projekt im Kopf?"

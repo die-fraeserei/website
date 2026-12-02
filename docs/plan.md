@@ -28,6 +28,12 @@ Architecture and decisions: see [`design.md`](design.md).
 - [ ] **Owner:** first real project (replace or delete `src/data/projekte/2026-11-beispielprojekt/`)
 - [ ] **Owner:** customer consent for names/quotes/photos
 
+## Iteration 3 — Über mich
+
+- [x] "Über mich" as its own page `/ueber-mich` (removed from the home page), header/footer links updated
+- [x] Portrait placeholder, key facts, CV-like timeline (`src/data/werdegang.ts`)
+- [ ] **Owner:** portrait photo (`src/assets/images/portrait.jpg`), intro text, real milestones (years, texts)
+
 ## Backlog
 
 Roughly in priority order.
@@ -48,7 +54,7 @@ Roughly in priority order.
 - [ ] Blog / "Werkstatt-Notizen" (re-enable AstroWind blog, add MDX back if needed)
 - [ ] Privacy-friendly analytics (self-hosted/cookieless); update Datenschutz
 - [ ] English version (i18n)
-- [ ] Social links (Instagram etc.) in footer
+- [x] Social links (Instagram) in footer
 
 ### Design
 

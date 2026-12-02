@@ -1,0 +1,74 @@
+---
+// "Über mich": portrait + intro, key facts, CV-like timeline of the journey into guitar making and CNC, contact CTA.
+// TODO(owner): replace src/assets/images/portrait.jpg (placeholder, portrait format ≈ 4:5) with a photo of yourself,
+// adjust the intro text below and the milestones in src/data/werdegang.ts.
+import Layout from '~/layouts/PageLayout.astro';
+import Image from '~/components/common/Image.astro';
+import Headline from '~/components/ui/Headline.astro';
+import WidgetWrapper from '~/components/ui/WidgetWrapper.astro';
+import Timeline from '~/components/fraeserei/Timeline.astro';
+import ContactSection from '~/components/fraeserei/ContactSection.astro';
+import { BUSINESS } from '~/data/business';
+import { MILESTONES } from '~/data/werdegang';
+import portrait from '~/assets/images/portrait.jpg';
+
+const metadata = {
+  title: 'Über mich',
+  description: `${BUSINESS.owner}, gelernter Gitarrenbauer – mein Weg zum Gitarrenbau und zur CNC-Fertigung.`,
+};
+---
+
+<Layout metadata={metadata}>
+  <!-- Intro: portrait + text -->
+  <section class="max-w-6xl mx-auto px-4 md:px-6 pt-10 pb-12 md:pt-16 md:pb-20">
+    <div class="grid gap-10 md:grid-cols-12 md:gap-16 items-center">
+      <div class="md:col-span-5">
+        <div class="relative mx-auto max-w-sm">
+          <div aria-hidden="true" class="absolute inset-0 translate-x-3 translate-y-3 rounded-2xl bg-accent/40"></div>
+          <Image
+            src={portrait}
+            alt={`Porträt von ${BUSINESS.owner}`}
+            class="relative w-full aspect-[4/5] object-cover rounded-2xl shadow-xl"
+            width={640}
+            height={800}
+            widths={[400, 640, 960]}
+            sizes="(max-width: 767px) 90vw, 384px"
+            layout="cover"
+            format="webp"
+            loading="eager"
+          />
+        </div>
+      </div>
+      <div class="md:col-span-7">
+        <p class="text-sm font-bold uppercase tracking-widest text-secondary">Über mich</p>
+        <h1 class="mt-1 font-heading font-extrabold uppercase text-4xl md:text-6xl leading-none text-heading">
+          Michael Hartmann Lihs
+        </h1>
+        <p class="mt-2 text-lg text-muted">Dipl. Informatiker &amp; Gitarrenbauer</p>
+        <div class="mt-6 space-y-4 text-lg">
+          <p>
+            Hinter der Fräserei stehe ich – gelernter Gitarrenbauer und Handwerker aus Leidenschaft. Was als eigenes
+            Werkstattprojekt begann, möchte ich auch anderen zur Verfügung stellen: präzise CNC-Frästeile, von der
+            einfachen Schablone bis zum fertig gefrästen Gitarrenhals.
+          </p>
+          <p class="text-muted">
+            Ich arbeite nach Deinen Zeichnungen oder entwickle die Teile gemeinsam mit Dir – mit Blick für Maserung,
+            saubere Kanten und Passgenauigkeit.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Timeline -->
+  <WidgetWrapper id="werdegang" containerClass="max-w-4xl">
+    <Headline
+      tagline="Werdegang"
+      title="Mein Weg zu Holz und CNC"
+      subtitle="Vom ersten Werkstück über die Ausbildung zum Gitarrenbauer bis zur eigenen CNC-Fertigung."
+    />
+    <Timeline items={MILESTONES} />
+  </WidgetWrapper>
+
+  <ContactSection band />
+</Layout>

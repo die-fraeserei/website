@@ -154,13 +154,19 @@ the "dark workshop" proposal: espresso text, dark walnut as primary, maple gold 
 
 One-page home with anchors plus legal pages:
 
-| Route          | Content                                                                          |
-| -------------- | -------------------------------------------------------------------------------- |
-| `/`            | Hero (claim + sticker) · `#leistungen` (4 services) · `#ueber-mich` · `#kontakt` |
-| `/impressum`   | Legal notice (§ 5 DDG, § 18 MStV) built from `src/data/business.ts`              |
-| `/datenschutz` | Privacy policy (GitHub Pages hosting, email contact, no cookies/analytics)       |
-| `/404`         | German not-found page (GitHub Pages serves `404.html` automatically)             |
+| Route          | Content                                                                            |
+| -------------- | ---------------------------------------------------------------------------------- |
+| `/`            | Hero (claim + sticker) · `#leistungen` (4 services) · latest projects · `#kontakt` |
+| `/projekte`    | Project overview and project pages (see below)                                     |
+| `/ueber-mich`  | About page: portrait + intro, key facts, timeline (`#werdegang`), contact          |
+| `/impressum`   | Legal notice (§ 5 DDG, § 18 MStV) built from `src/data/business.ts`                |
+| `/datenschutz` | Privacy policy (GitHub Pages hosting, email contact, no cookies/analytics)         |
+| `/404`         | German not-found page (GitHub Pages serves `404.html` automatically)               |
 
+- **Über mich** (`src/pages/ueber-mich.astro`): moved from a home-page section to its own page in iteration 3. Portrait
+  `src/assets/images/portrait.jpg` (placeholder until replaced, ≈ 4:5), milestones in `src/data/werdegang.ts`
+  rendered by `src/components/fraeserei/Timeline.astro` (CV-like: year column, line with icon dots, cards; single
+  column with the year in the card on mobile).
 - Informal address: "Du/Dich/Dein/Euch" (capitalised). New content must use it; older pages that still use "Sie" are updated by the owner.
 - The blog stays technically available (routes in `src/pages/[...blog]/`, disabled in `config.yaml`). The content
   loader warns that `src/data/post` is empty — expected while the blog is off.

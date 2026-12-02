@@ -1,0 +1,37 @@
+---
+// CV-like vertical timeline (used on /ueber-mich, data in src/data/werdegang.ts).
+// Mobile: line on the left, year above each entry. From md: year in a left column, line with icon dots in the middle.
+import { Icon } from 'astro-icon/components';
+import type { Milestone } from '~/data/werdegang';
+
+export interface Props {
+  items: Milestone[];
+}
+
+const { items = [] } = Astro.props;
+---
+
+<ol class="relative list-none p-0">
+  {items.map(({ year, title, text, icon = 'tabler:point' }, index) => (
+    <li class="relative grid grid-cols-[2.5rem_1fr] gap-x-4 md:grid-cols-[8rem_3rem_1fr] md:gap-x-6 pb-10 last:pb-0">
+      {/* Connecting line (not after the last entry) */}
+      {index < items.length - 1 && (
+        <span
+          aria-hidden="true"
+          class="absolute top-10 md:top-12 bottom-0 left-[1.25rem] md:left-[calc(8rem+1.5rem+1.5rem)] w-0.5 -translate-x-1/2 bg-line"
+        />
+      )}
+      <p class="hidden md:block pt-2 text-right font-heading font-extrabold text-2xl text-secondary leading-none">
+        {year}
+      </p>
+      <span class="relative z-10 flex h-10 w-10 md:h-12 md:w-12 items-center justify-center rounded-full border-2 border-accent bg-card text-primary shadow-sm">
+        <Icon name={icon} class="h-5 w-5 md:h-6 md:w-6" />
+      </span>
+      <div class="rounded-xl border border-line bg-card p-5 shadow-sm">
+        <p class="md:hidden font-heading font-extrabold text-lg text-secondary leading-none mb-1">{year}</p>
+        <h3 class="font-heading font-extrabold uppercase text-xl text-heading leading-tight">{title}</h3>
+        <p class="mt-2 text-muted">{text}</p>
+      </div>
+    </li>
+  ))}
+</ol>
