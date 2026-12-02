@@ -7,6 +7,18 @@ copy of the AstroWind template, deployed to GitHub Pages.
 - Read [`docs/design.md`](docs/design.md) (architecture, decisions, customisation map) and
   [`docs/plan.md`](docs/plan.md) (backlog) before larger changes. Update both when decisions or scope change.
 
+## Workflow
+
+1. **Trunk-based on `main`.** Make changes directly on `main`; do not create feature branches and do not open pull
+   requests. (Dependabot PRs are the exception: handle them only when asked.)
+2. **Do not commit or push.** When a change is done and `npm run check && npm run build` pass, stop and ask the owner
+   to test it locally (say what to look at, e.g. which URL in `npm run dev`) and to commit and push it themselves.
+   Suggest a commit message (Conventional Commits, English).
+3. **After the owner has committed and pushed**, ask whether to check the GitHub workflows. When confirmed, check the
+   runs for the pushed commit (`gh run list --branch main`, `gh run watch <id>`, `gh run view <id> --log-failed`):
+   both `CI` and `Deploy to GitHub Pages`. If a run failed, find the cause, fix it locally and go back to step 2 (the
+   owner tests and commits the fix). Report green runs briefly.
+
 ## Commands
 
 | Command                  | Purpose                                                                            |
