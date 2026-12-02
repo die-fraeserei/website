@@ -11,6 +11,7 @@ facts: # optional, Reihenfolge bleibt erhalten
   Dauer: 2 Wochen
 captions: # optional: Dateiname → Bildunterschrift in der Galerie
   IMG_3669.jpeg: Halterung für 6 Stege
+  IMG_3731.jpeg: Erster Prototyp
   IMG_3966.jpeg: Rohlinge auf der Halterung nach dem Planfräsen
   IMG_3975.jpeg: Schruppen der Steg-Oberseite
   IMG_4011.jpeg: Schlichten der Steg-Oberseite
