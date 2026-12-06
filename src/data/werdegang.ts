@@ -15,8 +15,8 @@ export interface Milestone {
 export const MILESTONES: Milestone[] = [
   {
     year: '1980',
-    title: 'Erstes mal Werkstattluft geschnuppert',
-    text: 'In Immenstadt im Allgäu das Licht der Welt erblickt.',
+    title: 'In Immenstadt im Allgäu das Licht der Welt erblickt.',
+    text: 'Ein paar Tage später erstes mal Werkstattluft geschnuppert',
     icon: 'tabler:baby-carriage',
   },
   {
@@ -28,7 +28,7 @@ export const MILESTONES: Milestone[] = [
   {
     year: '1995',
     title: 'Gitarre spielen',
-    text: 'Inspiriert durch die Folk-Music LPs meiner Eltern hab ich angefangen Gitarre zu spielen.',
+    text: 'Inspiriert durch die Folk-Music LPs meiner Eltern hab ich angefangen Gitarre zu spielen. Aus nicht-nachhvollziehbaren Gründen blieb die große Karriere als Sänger und Gitarrist aus - aber die Freude am Instrument hält bis heute.',
     icon: 'tabler:music',
   },
   {
@@ -40,7 +40,7 @@ export const MILESTONES: Milestone[] = [
   {
     year: '2001',
     title: 'Ausbildung zum Gitarrenbauer',
-    text: 'Im Gitarrenladen von Andreas Dill in Weingarten habe ich meine Ausbildung zum Gitarrenbauer begonnen.',
+    text: 'Im Gitarrenladen von Andreas Dill in Weingarten habe ich meine Ausbildung zum Gitarrenbauer begonnen und 2004 mit der Gesellenprüfung abgeschlossen.',
     icon: 'tabler:certificate-2',
   },
   {
@@ -52,7 +52,7 @@ export const MILESTONES: Milestone[] = [
   {
     year: '2025',
     title: 'Eigene CNC Fräse',
-    text: 'Autodiktaktischer Eigenbau meiner CNC Fräse.',
+    text: 'Über einen Zeitraum von 12 Monaten habe ich mir (rein autodidaktisch) eine eigene CNC-Fräse gebaut.',
     icon: 'tabler:robot',
   },
   {
