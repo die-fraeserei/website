@@ -30,8 +30,8 @@
     "hooks:install": "prek install"
   },
   "dependencies": {
-    "@astrojs/sitemap": "^3.7.6",
-    "astro": "^7.4.13",
+    "@astrojs/sitemap": "^3.7.7",
+    "astro": "^7.4.14",
     "astro-icon": "^1.1.5",
     "astro-seo": "^1.2.0",
     "limax": "4.2.3",
@@ -50,7 +50,7 @@
     "@types/lodash.merge": "^4.6.9",
     "@typescript-eslint/eslint-plugin": "^8.74.0",
     "@typescript-eslint/parser": "^8.74.0",
-    "astro-compress": "^2.4.3",
+    "astro-compress": "^2.4.4",
     "astro-eslint-parser": "^3.2.0",
     "eslint": "^10.15.0",
     "eslint-plugin-astro": "^3.2.3",
